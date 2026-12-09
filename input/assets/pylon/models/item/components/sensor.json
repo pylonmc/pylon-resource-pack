@@ -1,0 +1,7 @@
+{
+	"parent": "pylon:item/components/high_voltage_circuit",
+	"author": "Pandicka",
+	"textures": {
+		"layer0": "pylon:item/components/sensor"
+	}
+}

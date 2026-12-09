@@ -1,0 +1,6 @@
+{
+  "author": "Pandicka",
+  "vanilla": "minecraft:stone_sword",
+  "id": "fill-wand-common",
+  "model": "constructionwand:item/wands/fill_wand_common"
+}

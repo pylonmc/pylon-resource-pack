@@ -1,0 +1,134 @@
+{
+  "author": "Pandicka",
+  "vanilla": "minecraft:lead",
+  "model": {
+    "type": "select",
+    "property": "custom_model_data",
+    "index": 0,
+    "cases": [
+      {
+        "when": "rebarmobs:aqua_lasso",
+        "model": {
+          "type": "select",
+          "property": "custom_model_data",
+          "index": 1,
+          "cases": [
+            {
+              "when": "rebarmobs:lasso_type:minecraft:axolotl",
+              "model": {
+                "type": "model",
+                "model": "rebarmobs:item/tools/mobs/axolotl_aqua"
+              }
+            },
+            {
+              "when": "rebarmobs:lasso_type:minecraft:cod",
+              "model": {
+                "type": "model",
+                "model": "rebarmobs:item/tools/mobs/cod_aqua"
+              }
+            },
+            {
+              "when": "rebarmobs:lasso_type:minecraft:dolphin",
+              "model": {
+                "type": "model",
+                "model": "rebarmobs:item/tools/mobs/dolphin_aqua"
+              }
+            },
+            {
+              "when": "rebarmobs:lasso_type:minecraft:elder_guardian",
+              "model": {
+                "type": "model",
+                "model": "rebarmobs:item/tools/mobs/elder_guardian_aqua"
+              }
+            },
+            {
+              "when": "rebarmobs:lasso_type:minecraft:frog",
+              "model": {
+                "type": "model",
+                "model": "rebarmobs:item/tools/mobs/frog_aqua"
+              }
+            },
+            {
+              "when": "rebarmobs:lasso_type:minecraft:glow_squid",
+              "model": {
+                "type": "model",
+                "model": "rebarmobs:item/tools/mobs/glow_squid_aqua"
+              }
+            },
+            {
+              "when": "rebarmobs:lasso_type:minecraft:guardian",
+              "model": {
+                "type": "model",
+                "model": "rebarmobs:item/tools/mobs/guardian_aqua"
+              }
+            },
+            {
+              "when": "rebarmobs:lasso_type:minecraft:nautilus",
+              "model": {
+                "type": "model",
+                "model": "rebarmobs:item/tools/mobs/nautilus_aqua"
+              }
+            },
+            {
+              "when": "rebarmobs:lasso_type:minecraft:pufferfish",
+              "model": {
+                "type": "model",
+                "model": "rebarmobs:item/tools/mobs/pufferfish_aqua"
+              }
+            },
+            {
+              "when": "rebarmobs:lasso_type:minecraft:salmon",
+              "model": {
+                "type": "model",
+                "model": "rebarmobs:item/tools/mobs/salmon_aqua"
+              }
+            },
+            {
+              "when": "rebarmobs:lasso_type:minecraft:squid",
+              "model": {
+                "type": "model",
+                "model": "rebarmobs:item/tools/mobs/squid_aqua"
+              }
+            },
+            {
+              "when": "rebarmobs:lasso_type:minecraft:tadpole",
+              "model": {
+                "type": "model",
+                "model": "rebarmobs:item/tools/mobs/tadpole_aqua"
+              }
+            },
+            {
+              "when": "rebarmobs:lasso_type:minecraft:tropical_fish",
+              "model": {
+                "type": "model",
+                "model": "rebarmobs:item/tools/mobs/tropical_fish_aqua"
+              }
+            },
+            {
+              "when": "rebarmobs:lasso_type:minecraft:turtle",
+              "model": {
+                "type": "model",
+                "model": "rebarmobs:item/tools/mobs/turtle_aqua"
+              }
+            },
+            {
+              "when": "rebarmobs:lasso_type:minecraft:zombie_nautilus",
+              "model": {
+                "type": "model",
+                "model": "rebarmobs:item/tools/mobs/zombie_nautilus_aqua"
+              }
+            }
+          ],
+          "fallback": {
+            "type": "model",
+            "model": "rebarmobs:item/tools/aqua_lasso"
+          }
+        } 
+      }
+    ],
+    "fallback": {
+      "type": "model",
+      "model": "rebarmobs:item/tools/aqua_lasso"
+    }
+  }
+}

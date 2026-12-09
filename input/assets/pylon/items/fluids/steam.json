@@ -1,0 +1,14 @@
+{
+  "author": "Pandicka",
+  "vanilla": "minecraft:white_stained_glass",
+  "model":{
+    "type": "model",
+    "model": "pylon:block/fluids/steam",
+    "tints": [
+      {
+        "type": "constant",
+        "value": 15461353
+      }
+    ]
+  }
+}

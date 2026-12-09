@@ -1,0 +1,69 @@
+{
+	"format_version": "26.3",
+	"credit": "Made with Blockbench",
+	"parent": "minecraft:block/stairs",
+	"textures": {
+		"1": "pylon:block/machines/boilers/bricks",
+		"2": "pylon:block/machines/boilers/bricks_front",
+		"particle": "pylon:block/machines/boilers/bricks"
+	},
+	"elements": [
+		{
+			"from": [-0.575, -0.575, 12.567],
+			"to": [16.575, 16.575, 16.005],
+			"rotation": {"angle": 0, "axis": "y", "origin": [-0.575, 7.425, -1.133]},
+			"faces": {
+				"east": {"uv": [0, 0, 16, 16], "texture": "#1"},
+				"south": {"uv": [0, 0, 16, 16], "texture": "#2"},
+				"west": {"uv": [0, 0, 16, 16], "texture": "#1"},
+				"up": {"uv": [0, 0, 16, 16], "rotation": 270, "texture": "#1"},
+				"down": {"uv": [0, 0, 16, 16], "rotation": 90, "texture": "#1"}
+			}
+		},
+		{
+			"from": [-0.575, -0.575, 9.14],
+			"to": [16.575, 16.575, 12.567],
+			"rotation": {"angle": 0, "axis": "y", "origin": [-0.575, 7.425, -4.56]},
+			"faces": {
+				"east": {"uv": [0, 0, 16, 16], "texture": "#1"},
+				"west": {"uv": [0, 0, 16, 16], "texture": "#1"},
+				"up": {"uv": [0, 0, 16, 16], "rotation": 270, "texture": "#1"},
+				"down": {"uv": [0, 0, 16, 16], "rotation": 90, "texture": "#1"}
+			}
+		},
+		{
+			"from": [-0.575, -0.575, 5.712],
+			"to": [16.575, 16.575, 9.14],
+			"rotation": {"angle": 0, "axis": "y", "origin": [-0.575, 7.425, -7.988]},
+			"faces": {
+				"east": {"uv": [0, 0, 16, 16], "texture": "#1"},
+				"west": {"uv": [0, 0, 16, 16], "texture": "#1"},
+				"up": {"uv": [0, 0, 16, 16], "rotation": 270, "texture": "#1"},
+				"down": {"uv": [0, 0, 16, 16], "rotation": 90, "texture": "#1"}
+			}
+		},
+		{
+			"from": [-0.575, -0.575, 2.285],
+			"to": [16.575, 16.575, 5.712],
+			"rotation": {"angle": 0, "axis": "y", "origin": [-0.575, 7.425, -11.415]},
+			"faces": {
+				"east": {"uv": [0, 0, 16, 16], "texture": "#1"},
+				"west": {"uv": [0, 0, 16, 16], "texture": "#1"},
+				"up": {"uv": [0, 0, 16, 16], "rotation": 270, "texture": "#1"},
+				"down": {"uv": [0, 0, 16, 16], "rotation": 90, "texture": "#1"}
+			}
+		},
+		{
+			"from": [-0.575, -0.575, 0],
+			"to": [16.575, 16.575, 2.285],
+			"rotation": {"angle": 0, "axis": "y", "origin": [-0.575, 7.425, -13.7]},
+			"faces": {
+				"north": {"uv": [0, 0, 16, 16], "texture": "#1"},
+				"east": {"uv": [0, 0, 10.66667, 16], "texture": "#1"},
+				"west": {"uv": [0, 0, 10.66667, 16], "texture": "#1"},
+				"up": {"uv": [0, 0, 10.66667, 16], "rotation": 270, "texture": "#1"},
+				"down": {"uv": [0, 0, 10.66667, 16], "rotation": 90, "texture": "#1"}
+			}
+		}
+	]
+}

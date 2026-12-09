@@ -1,0 +1,6 @@
+{
+  "parent": "item/handheld",
+  "textures": {
+    "layer0": "constructionwand:item/wands/breaking_wand_common"
+  }
+}

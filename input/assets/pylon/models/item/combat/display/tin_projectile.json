@@ -1,0 +1,62 @@
+{
+	"parent": "block/block",
+	"author": "Leo",
+	"textures": {
+		"1": "pylon:item/combat/display/tin_projectile",
+		"particle": "pylon:item/combat/display/tin_projectile"
+	},
+	"elements": [
+		{
+			"from": [-3, -6.25, 9.05],
+			"to": [19, 20.75, 31.05],
+			"rotation": {"x": -90, "y": 0, "z": 0, "origin": [8, 4.75, 20.05]},
+			"faces": {
+				"north": {"uv": [4, 4, 8, 12], "texture": "#1"},
+				"east": {"uv": [0, 4, 4, 12], "texture": "#1"},
+				"south": {"uv": [12, 4, 16, 12], "texture": "#1"},
+				"west": {"uv": [8, 4, 12, 12], "texture": "#1"},
+				"up": {"uv": [8, 4, 4, 0], "texture": "#1"},
+				"down": {"uv": [12, 0, 8, 4], "texture": "#1"}
+			}
+		},
+		{
+			"from": [0.25, -3, 6.05],
+			"to": [16.75, 13.5, 22.55],
+			"rotation": {"x": -90, "y": 0, "z": 0, "origin": [1, -2.25, 6.8]},
+			"faces": {
+				"north": {"uv": [2, 13, 4, 15], "texture": "#1"},
+				"east": {"uv": [0, 13, 2, 15], "texture": "#1"},
+				"south": {"uv": [6, 13, 8, 15], "texture": "#1"},
+				"west": {"uv": [4, 13, 6, 15], "texture": "#1"},
+				"up": {"uv": [3, 13, 2, 12], "texture": "#1"},
+				"down": {"uv": [5, 12, 4, 13], "texture": "#1"}
+			}
+		},
+		{
+			"from": [3.5, 2.5, -7.7],
+			"to": [13.5, 12.5, 2.3],
+			"rotation": {"x": -90, "y": 0, "z": 0, "origin": [4, 0.75, -7.2]},
+			"faces": {
+				"north": {"uv": [10, 13, 12, 15], "texture": "#1"},
+				"east": {"uv": [8, 13, 10, 15], "texture": "#1"},
+				"south": {"uv": [14, 13, 16, 15], "texture": "#1"},
+				"west": {"uv": [12, 13, 14, 15], "texture": "#1"},
+				"up": {"uv": [11, 13, 10, 12], "texture": "#1"},
+				"down": {"uv": [12, 12, 11, 13], "texture": "#1"}
+			}
+		},
+		{
+			"from": [5.75, 6.5, -15.45],
+			"to": [10.75, 11.5, -10.45],
+			"rotation": {"x": -90, "y": 0, "z": 0, "origin": [6, 2.75, -15.2]},
+			"faces": {
+				"north": {"uv": [0, 15, 1, 16], "texture": "#1"},
+				"east": {"uv": [0, 15, 1, 16], "texture": "#1"},
+				"south": {"uv": [0, 15, 1, 16], "texture": "#1"},
+				"west": {"uv": [0, 15, 1, 16], "texture": "#1"},
+				"up": {"uv": [0, 15, 1, 16], "texture": "#1"},
+				"down": {"uv": [0, 15, 1, 16], "texture": "#1"}
+			}
+		}
+	]
+}

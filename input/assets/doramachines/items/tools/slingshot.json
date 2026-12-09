@@ -1,0 +1,109 @@
+{
+  "author": "Pandicka",
+  "vanilla": "minecraft:stick",
+  "model": {
+    "type": "select",
+    "property": "charge_type",
+    "cases": [
+      {
+        "when": "arrow",
+        "model": {
+          "type": "select",
+          "property": "display_context",
+          "cases": [
+            {
+              "when": [
+                "firstperson_righthand"
+              ],
+              "model": {
+                "type": "model",
+                "model": "doramachines:item/tools/slingshot_charged"
+              }
+            }
+          ],
+          "fallback": {
+            "type": "model",
+            "model": "doramachines:item/tools/slingshot"
+          }
+        }
+      }
+    ],
+    "fallback": {
+      "type": "condition",
+      "property": "using_item",
+      "on_false": {
+        "type": "model",
+        "model": "doramachines:item/tools/slingshot"
+      },
+      "on_true": {
+        "type": "range_dispatch",
+        "property": "crossbow/pull",
+        "entries": [
+          {
+            "threshold": 0.58,
+            "model": {
+              "type": "select",
+              "property": "display_context",
+              "cases": [
+                {
+                  "when": [
+                    "firstperson_righthand"
+                  ],
+                  "model": {
+                    "type": "model",
+                    "model": "doramachines:item/tools/slingshot_pulling_1"
+                  }
+                }
+              ],
+              "fallback": {
+                "type": "model",
+                "model": "doramachines:item/tools/slingshot"
+              }
+            }
+          },
+          {
+            "threshold": 1.0,
+            "model": {
+              "type": "select",
+              "property": "display_context",
+              "cases": [
+                {
+                  "when": [
+                    "firstperson_righthand"
+                  ],
+                  "model": {
+                    "type": "model",
+                    "model": "doramachines:item/tools/slingshot_pulling_2"
+                  }
+                }
+              ],
+              "fallback": {
+                "type": "model",
+                "model": "doramachines:item/tools/slingshot"
+              }
+            }
+          }
+        ],
+        "fallback": {
+          "type": "select",
+          "property": "display_context",
+          "cases": [
+            {
+              "when": [
+                "firstperson_righthand"
+              ],
+              "model": {
+                "type": "model",
+                "model": "doramachines:item/tools/slingshot_pulling_0"
+              }
+            }
+          ],
+          "fallback": {
+            "type": "model",
+            "model": "doramachines:item/tools/slingshot"
+          }
+        }
+      }
+    }
+  }
+}

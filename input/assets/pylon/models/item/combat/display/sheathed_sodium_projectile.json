@@ -1,0 +1,8 @@
+{
+	"parent": "pylon:item/combat/display/tin_projectile",
+	"author": "Pandicka",
+	"textures": {
+		"1": "pylon:item/combat/display/sheathed_sodium_projectile",
+		"particle": "pylon:item/combat/display/sheathed_sodium_projectile"
+	}
+}

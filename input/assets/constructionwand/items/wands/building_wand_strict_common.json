@@ -1,0 +1,6 @@
+{
+  "author": "Pandicka",
+  "vanilla": "minecraft:stone_sword",
+  "id": "building-wand-block-strict-common",
+  "model": "constructionwand:item/wands/building_wand_strict_common"
+}

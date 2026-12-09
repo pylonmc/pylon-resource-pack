@@ -1,0 +1,7 @@
+{
+	"parent": "pylon:item/components/bearing",
+	"author": "Pandicka",
+	"textures": {
+		"layer0": "pylon:item/components/oiled_bearing"
+	}
+}

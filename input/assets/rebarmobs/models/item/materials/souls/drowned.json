@@ -1,0 +1,8 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "rebarmobs:item/materials/souls/drowned",
+    "layer1": "rebarmobs:item/materials/souls/soul_shard_overlay",
+    "layer2": "rebarmobs:item/materials/souls/soul_shard_frame"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "author": "Pandicka",
+  "vanilla": "minecraft:golden_sword",
+  "id": "building-wand-block-strict-epic",
+  "model": "constructionwand:item/wands/building_wand_strict_epic"
+}

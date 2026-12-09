@@ -1,0 +1,260 @@
+{
+  "author": "Pandicka",
+  "vanilla": "minecraft:lead",
+  "model": {
+    "type": "select",
+    "property": "custom_model_data",
+    "index": 0,
+    "cases": [
+      {
+        "when": "rebarmobs:hostile_lasso",
+        "model": {
+          "type": "select",
+          "property": "custom_model_data",
+          "index": 1,
+          "cases": [
+            {
+              "when": "rebarmobs:lasso_type:minecraft:blaze",
+              "model": {
+                "type": "model",
+                "model": "rebarmobs:item/tools/mobs/blaze"
+              }
+            },
+            {
+              "when": "rebarmobs:lasso_type:minecraft:bogged",
+              "model": {
+                "type": "model",
+                "model": "rebarmobs:item/tools/mobs/bogged"
+              }
+            },
+            {
+              "when": "rebarmobs:lasso_type:minecraft:breeze",
+              "model": {
+                "type": "model",
+                "model": "rebarmobs:item/tools/mobs/breeze"
+              }
+            },
+            {
+              "when": "rebarmobs:lasso_type:minecraft:cave_spider",
+              "model": {
+                "type": "model",
+                "model": "rebarmobs:item/tools/mobs/cave_spider"
+              }
+            },
+            {
+              "when": "rebarmobs:lasso_type:minecraft:creaking",
+              "model": {
+                "type": "model",
+                "model": "rebarmobs:item/tools/mobs/creaking"
+              }
+            },
+            {
+              "when": "rebarmobs:lasso_type:minecraft:creeper",
+              "model": {
+                "type": "model",
+                "model": "rebarmobs:item/tools/mobs/creeper"
+              }
+            },
+            {
+              "when": "rebarmobs:lasso_type:minecraft:drowned",
+              "model": {
+                "type": "model",
+                "model": "rebarmobs:item/tools/mobs/drowned"
+              }
+            },
+            {
+              "when": "rebarmobs:lasso_type:minecraft:enderman",
+              "model": {
+                "type": "model",
+                "model": "rebarmobs:item/tools/mobs/enderman"
+              }
+            },
+            {
+              "when": "rebarmobs:lasso_type:minecraft:endermite",
+              "model": {
+                "type": "model",
+                "model": "rebarmobs:item/tools/mobs/endermite"
+              }
+            },
+            {
+              "when": "rebarmobs:lasso_type:minecraft:evoker",
+              "model": {
+                "type": "model",
+                "model": "rebarmobs:item/tools/mobs/evoker"
+              }
+            },
+            {
+              "when": "rebarmobs:lasso_type:minecraft:ghast",
+              "model": {
+                "type": "model",
+                "model": "rebarmobs:item/tools/mobs/ghast"
+              }
+            },
+            {
+              "when": "rebarmobs:lasso_type:minecraft:guardian",
+              "model": {
+                "type": "model",
+                "model": "rebarmobs:item/tools/mobs/guardian_hostile"
+              }
+            },
+            {
+              "when": "rebarmobs:lasso_type:minecraft:hoglin",
+              "model": {
+                "type": "model",
+                "model": "rebarmobs:item/tools/mobs/hoglin"
+              }
+            },
+            {
+              "when": "rebarmobs:lasso_type:minecraft:husk",
+              "model": {
+                "type": "model",
+                "model": "rebarmobs:item/tools/mobs/husk"
+              }
+            },
+            {
+              "when": "rebarmobs:lasso_type:minecraft:magma_cube",
+              "model": {
+                "type": "model",
+                "model": "rebarmobs:item/tools/mobs/magma_cube"
+              }
+            },
+            {
+              "when": "rebarmobs:lasso_type:minecraft:phantom",
+              "model": {
+                "type": "model",
+                "model": "rebarmobs:item/tools/mobs/phantom"
+              }
+            },
+            {
+              "when": "rebarmobs:lasso_type:minecraft:piglin",
+              "model": {
+                "type": "model",
+                "model": "rebarmobs:item/tools/mobs/piglin"
+              }
+            },
+            {
+              "when": "rebarmobs:lasso_type:minecraft:piglin_brute",
+              "model": {
+                "type": "model",
+                "model": "rebarmobs:item/tools/mobs/piglin_brute"
+              }
+            },
+            {
+              "when": "rebarmobs:lasso_type:minecraft:pillager",
+              "model": {
+                "type": "model",
+                "model": "rebarmobs:item/tools/mobs/pillager"
+              }
+            },
+            {
+              "when": "rebarmobs:lasso_type:minecraft:ravager",
+              "model": {
+                "type": "model",
+                "model": "rebarmobs:item/tools/mobs/ravager"
+              }
+            },
+            {
+              "when": "rebarmobs:lasso_type:minecraft:shulker",
+              "model": {
+                "type": "model",
+                "model": "rebarmobs:item/tools/mobs/shulker"
+              }
+            },
+            {
+              "when": "rebarmobs:lasso_type:minecraft:silverfish",
+              "model": {
+                "type": "model",
+                "model": "rebarmobs:item/tools/mobs/silverfish"
+              }
+            },
+            {
+              "when": "rebarmobs:lasso_type:minecraft:skeleton",
+              "model": {
+                "type": "model",
+                "model": "rebarmobs:item/tools/mobs/skeleton"
+              }
+            },
+            {
+              "when": "rebarmobs:lasso_type:minecraft:slime",
+              "model": {
+                "type": "model",
+                "model": "rebarmobs:item/tools/mobs/slime"
+              }
+            },
+            {
+              "when": "rebarmobs:lasso_type:minecraft:spider",
+              "model": {
+                "type": "model",
+                "model": "rebarmobs:item/tools/mobs/spider"
+              }
+            },
+            {
+              "when": "rebarmobs:lasso_type:minecraft:stray",
+              "model": {
+                "type": "model",
+                "model": "rebarmobs:item/tools/mobs/stray"
+              }
+            },
+            {
+              "when": "rebarmobs:lasso_type:minecraft:vex",
+              "model": {
+                "type": "model",
+                "model": "rebarmobs:item/tools/mobs/vex"
+              }
+            },
+            {
+              "when": "rebarmobs:lasso_type:minecraft:vindicator",
+              "model": {
+                "type": "model",
+                "model": "rebarmobs:item/tools/mobs/vindicator"
+              }
+            },
+            {
+              "when": "rebarmobs:lasso_type:minecraft:witch",
+              "model": {
+                "type": "model",
+                "model": "rebarmobs:item/tools/mobs/witch"
+              }
+            },
+            {
+              "when": "rebarmobs:lasso_type:minecraft:wither_skeleton",
+              "model": {
+                "type": "model",
+                "model": "rebarmobs:item/tools/mobs/wither_skeleton"
+              }
+            },
+            {
+              "when": "rebarmobs:lasso_type:minecraft:zombie",
+              "model": {
+                "type": "model",
+                "model": "rebarmobs:item/tools/mobs/zombie"
+              }
+            },
+            {
+              "when": "rebarmobs:lasso_type:minecraft:zombie_villager",
+              "model": {
+                "type": "model",
+                "model": "rebarmobs:item/tools/mobs/zombie_villager"
+              }
+            },
+            {
+              "when": "rebarmobs:lasso_type:minecraft:zombified_piglin",
+              "model": {
+                "type": "model",
+                "model": "rebarmobs:item/tools/mobs/zombified_piglin"
+              }
+            }
+          ],
+          "fallback": {
+            "type": "model",
+            "model": "rebarmobs:item/tools/hostile_lasso"
+          }
+        }
+      }
+    ],
+    "fallback": {
+      "type": "model",
+      "model": "rebarmobs:item/tools/hostile_lasso"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "author": "Pandicka",
+  "vanilla": "minecraft:iron_sword",
+  "id": "building-wand-rare",
+  "model": "constructionwand:item/wands/building_wand_rare"
+}

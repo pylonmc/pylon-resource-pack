@@ -1,0 +1,7 @@
+{
+  "author": "Pandicka",
+  "vanilla": "minecraft:blaze_rod",
+  "namespace": "rebar:guide_page",
+  "id": "constructionwand:construction-wand",
+  "model": "constructionwand:item/wands/fill_wand_epic"
+}

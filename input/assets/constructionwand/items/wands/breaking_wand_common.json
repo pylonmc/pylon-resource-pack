@@ -1,0 +1,6 @@
+{
+  "author": "Pandicka",
+  "vanilla": "minecraft:stone_sword",
+  "id": "breaking-wand-common",
+  "model": "constructionwand:item/wands/breaking_wand_common"
+}

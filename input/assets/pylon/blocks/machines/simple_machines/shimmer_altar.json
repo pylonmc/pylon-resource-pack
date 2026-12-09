@@ -1,11 +1,11 @@
 {
   "author": "Pandicka",
-  "properties": ["type"],
+  "properties": ["facing", "type"],
   "variants": {
-    "type=bottom": {
+    "facing=north,type=bottom": {
       "model": "pylon:block/machines/simple_machines/shimmer_altar"
     },
-    "type=top": {
+    "facing=north,type=top": {
       "model": "pylon:block/machines/simple_machines/shimmer_altar_top"
     }
   }

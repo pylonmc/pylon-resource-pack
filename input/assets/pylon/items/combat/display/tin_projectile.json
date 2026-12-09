@@ -1,0 +1,6 @@
+{
+  "author": "Pandicka",
+  "vanilla": "minecraft:gray_concrete",
+  "id": "display_projectile:pylon:tin_projectile",
+  "model": "pylon:item/combat/display/tin_projectile"
+}

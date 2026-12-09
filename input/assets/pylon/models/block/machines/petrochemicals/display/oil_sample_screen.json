@@ -1,0 +1,58 @@
+{
+	"parent": "block/block",
+	"author": "Pandicka",
+	"textures": {
+		"1": "pylon:block/machines/petrochemicals/display/oil_sample_screen",
+		"particle": "pylon:block/machines/petrochemicals/display/oil_sample_screen"
+	},
+	"elements": [
+		{
+			"from": [-0.3385, -2.004, 0],
+			"to": [16.3385, 18.004, 10],
+			"rotation": {"angle": 0, "axis": "y", "origin": [9.6615, -2.004, 0]},
+			"faces": {
+				"north": {"uv": [3, 4, 13, 12], "texture": "#1"},
+				"east": {"uv": [3, 4, 4, 12], "texture": "#1"},
+				"west": {"uv": [12, 4, 13, 12], "texture": "#1"},
+				"up": {"uv": [3, 4, 13, 5], "texture": "#1"},
+				"down": {"uv": [3, 11, 13, 12], "texture": "#1"}
+			}
+		},
+		{
+			"from": [1.3292, 18.004, 0],
+			"to": [14.6692, 20.504, 10],
+			"rotation": {"angle": 0, "axis": "y", "origin": [-0.3393, 18.004, 0]},
+			"faces": {
+				"north": {"uv": [4, 3, 12, 4], "texture": "#1"},
+				"east": {"uv": [4, 3, 5, 4], "texture": "#1"},
+				"west": {"uv": [11, 3, 12, 4], "texture": "#1"},
+				"up": {"uv": [4, 3, 12, 4], "texture": "#1"},
+				"down": {"uv": [4, 3, 12, 4], "texture": "#1"}
+			}
+		},
+		{
+			"from": [1.3292, -4.504, 0],
+			"to": [14.6692, -2.004, 10],
+			"rotation": {"angle": 0, "axis": "y", "origin": [-0.3393, -4.504, 0]},
+			"faces": {
+				"north": {"uv": [4, 12, 12, 13], "texture": "#1"},
+				"east": {"uv": [5, 12, 4, 13], "texture": "#1"},
+				"west": {"uv": [11, 12, 12, 13], "texture": "#1"},
+				"down": {"uv": [4, 12, 12, 13], "texture": "#1"}
+			}
+		},
+		{
+			"from": [7.2, 5.45, -0.003],
+			"to": [8.8677, 11.45, 1.997],
+			"rotation": {"angle": 0, "axis": "y", "origin": [7.2, 5.45, -0.003]},
+			"faces": {
+				"north": {"uv": [9, 9, 10, 10], "texture": "#1"},
+				"east": {"uv": [0, 0, 2, 2], "texture": "#missing"},
+				"south": {"uv": [0, 0, 1.67, 2], "texture": "#missing"},
+				"west": {"uv": [0, 0, 2, 2], "texture": "#missing"},
+				"up": {"uv": [0, 0, 1.67, 2], "texture": "#missing"},
+				"down": {"uv": [0, 0, 1.67, 2], "texture": "#missing"}
+			}
+		}
+	]
+}

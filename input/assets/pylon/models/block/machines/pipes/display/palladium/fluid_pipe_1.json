@@ -1,8 +1,0 @@
-{
-	"parent": "pylon:block/machines/pipes/display/copper/fluid_pipe_1",
-	"author": "Pandicka",
-	"textures": {
-		"particle": "pylon:block/machines/pipes/palladium_pipe",
-		"pipe": "pylon:block/machines/pipes/palladium_pipe"
-	}
-}

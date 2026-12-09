@@ -1,0 +1,6 @@
+{
+  "author": "Pandicka",
+  "vanilla": "minecraft:gray_concrete",
+  "id": "display_projectile:pylon:sodium_projectile",
+  "model": "pylon:item/combat/display/sodium_projectile"
+}

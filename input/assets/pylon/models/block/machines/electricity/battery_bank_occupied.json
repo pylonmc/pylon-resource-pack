@@ -1,0 +1,16 @@
+{
+	"parent": "block/orientable",
+	"author": "Pandicka",
+	"textures": {
+		"front": "pylon:block/machines/electricity/battery_bank_occupied",
+		"side": "pylon:block/machines/electricity/battery_bank_side",
+		"top": "pylon:block/machines/electricity/battery_bank_top",
+		"particle": "#top"
+	},
+	"display": {
+		"fixed": {
+      "rotation": [0, 180, 0],
+			"scale": [1, 1, 1]
+		}
+	}
+}

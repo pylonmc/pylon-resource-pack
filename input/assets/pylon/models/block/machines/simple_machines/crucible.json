@@ -1,0 +1,14 @@
+{
+	"parent": "pylon:block/machines/simple_machines/mixing_pot",
+	"author": "Pandicka",
+	"textures": {
+		"inside": "pylon:block/machines/simple_machines/crucible_side",
+		"input": "pylon:block/machines/simple_machines/crucible_side",
+		"output": "pylon:block/machines/simple_machines/crucible_output",
+		"top": "pylon:block/machines/simple_machines/crucible_top",
+		"bottom": "pylon:block/machines/simple_machines/crucible_bottom",
+		"particle": "pylon:block/machines/simple_machines/crucible_side",
+		"side": "pylon:block/machines/simple_machines/crucible_side",
+		"inner": "pylon:block/machines/simple_machines/crucible_inner"
+	}
+}

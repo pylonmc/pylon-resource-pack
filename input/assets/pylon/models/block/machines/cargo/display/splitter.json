@@ -3,10 +3,10 @@
 	"credit": "Made with Blockbench",
 	"parent": "block/block",
 	"textures": {
-		"particle": "pylon:block/machines/cargo/cargo_duct_alt",
 		"slab": "block/smooth_stone",
 		"wood": "block/stripped_crimson_stem_top",
-		"splitter": "pylon:block/machines/cargo/cargo_splitter"
+		"splitter": "pylon:block/machines/cargo/cargo_splitter",
+		"particle": "pylon:block/machines/cargo/cargo_duct_alt"
 	},
 	"elements": [
 		{
@@ -23,18 +23,9 @@
 			}
 		},
 		{
-			"from": [-1.81277, -0.1, 1.85355],
-			"to": [14.18723, 16.1, 17.85355],
-			"rotation": {"x": 0, "y": -180, "z": 0, "origin": [7.09362, 8, 8.92678]},
-			"faces": {
-				"up": {"uv": [0, 0, 16, 16], "texture": "#splitter"},
-				"down": {"uv": [0, 16, 16, 0.05], "texture": "#splitter"}
-			}
-		},
-		{
-			"from": [8.09612, -0.3, 5.42678],
-			"to": [10.09612, 16.3, 12.42678],
-			"rotation": {"x": 0, "y": 135, "z": 0, "origin": [9.09362, 8, 6.92678]},
+			"from": [9.1, -0.3, 5.8],
+			"to": [13.1, 16.3, 12.3],
+			"rotation": {"x": 0, "y": 135, "z": 0, "origin": [10.1, 8, 7.3]},
 			"faces": {
 				"north": {"uv": [5, 3, 6, 4], "texture": "#wood"},
 				"east": {"uv": [5, 3, 6, 4], "texture": "#wood"},
@@ -45,9 +36,18 @@
 			}
 		},
 		{
-			"from": [2.46612, -0.3, 3.92678],
-			"to": [15.71612, 16.3, 5.92678],
-			"rotation": {"x": 0, "y": 135, "z": 0, "origin": [9.09362, 8, 6.92678]},
+			"from": [9.1, -0.31, 5.8],
+			"to": [13.1, 16.31, 12.3],
+			"rotation": {"x": 0, "y": 135, "z": 0, "origin": [10.1, 8, 7.3]},
+			"faces": {
+				"up": {"uv": [0.5, 0, 5, 6], "texture": "#splitter"},
+				"down": {"uv": [0.5, 6, 5, 0], "texture": "#splitter"}
+			}
+		},
+		{
+			"from": [2.1, -0.3, 4.3],
+			"to": [15.35, 16.3, 8.3],
+			"rotation": {"x": 0, "y": 135, "z": 0, "origin": [8.7, 8, 7.3]},
 			"faces": {
 				"north": {"uv": [6, 3, 7, 4], "texture": "#wood"},
 				"east": {"uv": [6, 3, 7, 4], "texture": "#wood"},
@@ -55,6 +55,15 @@
 				"west": {"uv": [6, 3, 7, 4], "texture": "#wood"},
 				"up": {"uv": [6, 3, 7, 4], "texture": "#wood"},
 				"down": {"uv": [6, 3, 7, 4], "texture": "#wood"}
+			}
+		},
+		{
+			"from": [2.1, -0.31, 4.3],
+			"to": [15.35, 16.31, 8.3],
+			"rotation": {"x": 0, "y": 135, "z": 0, "origin": [8.7, 8, 7.3]},
+			"faces": {
+				"up": {"uv": [0.5, 1, 5, 15], "rotation": 90, "texture": "#splitter"},
+				"down": {"uv": [0.5, 1, 5, 15], "rotation": 90, "texture": "#splitter"}
 			}
 		}
 	],

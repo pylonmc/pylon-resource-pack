@@ -1,0 +1,52 @@
+{
+	"parent": "item/generated",
+	"textures": {
+		"0": "doramachines:item/tools/slingshot_hand",
+		"1": "doramachines:item/tools/sling",
+		"particle": "doramachines:item/tools/slingshot_hand"
+	},
+	"elements": [
+		{
+			"from": [8, 0, 8],
+			"to": [24, 16, 8],
+			"rotation": {"angle": 45, "axis": "z", "origin": [8, 0, 0]},
+			"faces": {
+				"north": {"uv": [0, 0, 16, 16], "rotation": 270, "texture": "#0"},
+				"south": {"uv": [0, 0, 16, 16], "texture": "#0"}
+			}
+		},
+		{
+			"from": [4, 14.5, 8.1],
+			"to": [4, 15.9, 13.8],
+			"rotation": {"angle": 30, "axis": "y", "origin": [4, 14.1, 7.8]},
+			"faces": {
+				"east": {"uv": [2, 6, 6, 8], "texture": "#1"},
+				"west": {"uv": [2.3, 6, 6, 8], "texture": "#1"}
+			}
+		},
+		{
+			"from": [7, 14.5, 13.01],
+			"to": [7, 15.9, 15.01],
+			"rotation": {"x": 0, "y": 90, "z": 0, "origin": [7, 14.1, 13]},
+			"faces": {
+				"east": {"uv": [6, 5, 8, 7], "texture": "#1"},
+				"west": {"uv": [6, 5, 8, 7], "texture": "#1"}
+			}
+		},
+		{
+			"from": [11.5, 14.5, 3.68],
+			"to": [11.5, 15.9, 9.46],
+			"rotation": {"x": 0, "y": 150, "z": 0, "origin": [11.5, 14.1, 8.67]},
+			"faces": {
+				"east": {"uv": [2, 6, 6, 8], "texture": "#1"},
+				"west": {"uv": [2, 6, 6, 8], "texture": "#1"}
+			}
+		}
+	],
+	"display": {
+		"firstperson_righthand": {
+			"rotation": [35, -5, 35],
+			"translation": [4, 3, -8]
+		}
+	}
+}

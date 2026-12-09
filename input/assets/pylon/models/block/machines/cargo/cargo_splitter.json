@@ -1,7 +1,6 @@
 {
-	"format_version": "1.21.11",
-	"credit": "Made with Blockbench",
 	"parent": "block/block",
+	"author": "Pandicka",
 	"textures": {
 		"splitter": "pylon:block/machines/cargo/cargo_splitter",
 		"left": "pylon:block/machines/cargo/cargo_left",
@@ -76,41 +75,47 @@
 			}
 		},
 		{
-			"from": [4.25, 1.98, 4.25],
-			"to": [11.7, 14.01, 11.7],
-			"rotation": {"angle": 45, "axis": "y", "origin": [7.975, 13.5, 7.975]},
-			"faces": {
-				"north": {"uv": [1.55, 1.2, 9, 2], "texture": "#splitter"},
-				"east": {"uv": [1.55, 1.2, 9, 2], "texture": "#splitter"},
-				"south": {"uv": [0, 1.2, 7.45, 2], "texture": "#splitter"},
-				"west": {"uv": [0, 1.2, 7.45, 2], "texture": "#splitter"},
-				"up": {"uv": [0, 0, 16, 16], "texture": "#splitter"},
-				"down": {"uv": [0, 16, 16, 0.05], "texture": "#splitter"}
-			}
-		},
-		{
-			"from": [7.48, 1.7, 8],
-			"to": [8.48, 14.3, 11],
+			"from": [6.98, 1.7, 8],
+			"to": [8.98, 14.3, 11],
+			"rotation": {"angle": 0, "axis": "y", "origin": [0.5, 0, 0]},
 			"faces": {
 				"north": {"uv": [6, 3, 7, 4], "texture": "#wood"},
 				"east": {"uv": [6, 3, 7, 4], "texture": "#wood"},
 				"south": {"uv": [6, 3, 7, 4], "texture": "#wood"},
 				"west": {"uv": [6, 3, 7, 4], "texture": "#wood"},
-				"up": {"uv": [6, 3, 7, 4], "texture": "#wood"},
+				"up": {"uv": [5.5, 3, 7, 4], "texture": "#wood"},
 				"down": {"uv": [6, 3, 7, 4], "texture": "#wood"}
 			}
 		},
 		{
-			"from": [4.85, 1.7, 7.5],
-			"to": [11.1, 14.3, 8.5],
-			"rotation": {"angle": 0, "axis": "y", "origin": [4.70944, 13, 6.94437]},
+			"from": [6.98, 1.69, 8],
+			"to": [8.98, 14.31, 11],
+			"rotation": {"angle": 0, "axis": "y", "origin": [0.5, 0, 0]},
+			"faces": {
+				"up": {"uv": [0.5, 0, 5, 6], "texture": "#splitter"},
+				"down": {"uv": [0.5, 6, 5, 0], "texture": "#splitter"}
+			}
+		},
+		{
+			"from": [4.85, 1.7, 7],
+			"to": [11.1, 14.3, 9],
+			"rotation": {"angle": 0, "axis": "y", "origin": [4.70944, 13, 6.44437]},
 			"faces": {
 				"north": {"uv": [6, 3, 7, 4], "texture": "#wood"},
 				"east": {"uv": [6, 3, 7, 4], "texture": "#wood"},
 				"south": {"uv": [6, 3, 7, 4], "texture": "#wood"},
 				"west": {"uv": [6, 3, 7, 4], "texture": "#wood"},
-				"up": {"uv": [6, 3, 7, 4], "texture": "#wood"},
+				"up": {"uv": [6.5, 3, 7, 4], "rotation": 90, "texture": "#wood"},
 				"down": {"uv": [6, 3, 7, 4], "texture": "#wood"}
+			}
+		},
+		{
+			"from": [4.85, 1.69, 7],
+			"to": [11.1, 14.31, 9],
+			"rotation": {"angle": 0, "axis": "y", "origin": [4.70944, 13, 6.44437]},
+			"faces": {
+				"up": {"uv": [0.5, 1, 5, 15], "rotation": 90, "texture": "#splitter"},
+				"down": {"uv": [0.5, 1, 5, 15], "rotation": 90, "texture": "#splitter"}
 			}
 		}
 	],
@@ -119,6 +124,5 @@
 			"rotation": [30, 45, 0],
 			"scale": [0.8, 0.8, 0.8]
 		}
-	},
-	"author": "Pandicka"
+	}
 }

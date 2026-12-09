@@ -1,0 +1,8 @@
+{
+	"parent": "pylon:block/machines/petrochemicals/display/oil_sample_screen_none",
+	"author": "Pandicka",
+	"textures": {
+		"1": "pylon:block/machines/petrochemicals/display/oil_sample_screen_low",
+		"particle": "pylon:block/machines/petrochemicals/display/oil_sample_screen_low"
+	}
+}

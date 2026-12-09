@@ -1,0 +1,6 @@
+{
+  "author": "Pandicka",
+  "vanilla": "minecraft:lime_concrete",
+  "id": "oil_sample_drill:screen",
+  "model": "pylon:block/machines/petrochemicals/display/oil_sample_screen_high"
+}

@@ -1,0 +1,323 @@
+{
+  "author": "Pandicka",
+  "vanilla": "minecraft:lead",
+  "model": {
+    "type": "select",
+    "property": "custom_model_data",
+    "index": 0,
+    "cases": [
+      {
+        "when": "rebarmobs:diamond_lasso",
+        "model": {
+          "type": "select",
+          "property": "custom_model_data",
+          "index": 1,
+          "cases": [
+            {
+              "when": "rebarmobs:lasso_type:minecraft:allay",
+              "model": {
+                "type": "model",
+                "model": "rebarmobs:item/tools/mobs/allay"
+              }
+            },
+            {
+              "when": "rebarmobs:lasso_type:minecraft:armadillo",
+              "model": {
+                "type": "model",
+                "model": "rebarmobs:item/tools/mobs/armadillo"
+              }
+            },
+            {
+              "when": "rebarmobs:lasso_type:minecraft:axolotl",
+              "model": {
+                "type": "model",
+                "model": "rebarmobs:item/tools/mobs/axolotl"
+              }
+            },
+            {
+              "when": "rebarmobs:lasso_type:minecraft:bat",
+              "model": {
+                "type": "model",
+                "model": "rebarmobs:item/tools/mobs/bat"
+              }
+            },
+            {
+              "when": "rebarmobs:lasso_type:minecraft:camel",
+              "model": {
+                "type": "model",
+                "model": "rebarmobs:item/tools/mobs/camel"
+              }
+            },
+            {
+              "when": "rebarmobs:lasso_type:minecraft:chicken",
+              "model": {
+                "type": "model",
+                "model": "rebarmobs:item/tools/mobs/chicken"
+              }
+            },
+            {
+              "when": "rebarmobs:lasso_type:minecraft:cod",
+              "model": {
+                "type": "model",
+                "model": "rebarmobs:item/tools/mobs/cod"
+              }
+            },
+            {
+              "when": "rebarmobs:lasso_type:minecraft:copper_golem",
+              "model": {
+                "type": "model",
+                "model": "rebarmobs:item/tools/mobs/copper_golem"
+              }
+            },
+            {
+              "when": "rebarmobs:lasso_type:minecraft:cow",
+              "model": {
+                "type": "model",
+                "model": "rebarmobs:item/tools/mobs/cow"
+              }
+            },
+            {
+              "when": "rebarmobs:lasso_type:minecraft:dolphin",
+              "model": {
+                "type": "model",
+                "model": "rebarmobs:item/tools/mobs/dolphin"
+              }
+            },
+            {
+              "when": "rebarmobs:lasso_type:minecraft:donkey",
+              "model": {
+                "type": "model",
+                "model": "rebarmobs:item/tools/mobs/donkey"
+              }
+            },
+            {
+              "when": "rebarmobs:lasso_type:minecraft:elder_guardian",
+              "model": {
+                "type": "model",
+                "model": "rebarmobs:item/tools/mobs/elder_guardian"
+              }
+            },
+            {
+              "when": "rebarmobs:lasso_type:minecraft:fox",
+              "model": {
+                "type": "model",
+                "model": "rebarmobs:item/tools/mobs/fox"
+              }
+            },
+            {
+              "when": "rebarmobs:lasso_type:minecraft:frog",
+              "model": {
+                "type": "model",
+                "model": "rebarmobs:item/tools/mobs/frog"
+              }
+            },
+            {
+              "when": "rebarmobs:lasso_type:minecraft:glow_squid",
+              "model": {
+                "type": "model",
+                "model": "rebarmobs:item/tools/mobs/glow_squid"
+              }
+            },
+            {
+              "when": "rebarmobs:lasso_type:minecraft:goat",
+              "model": {
+                "type": "model",
+                "model": "rebarmobs:item/tools/mobs/goat"
+              }
+            },
+            {
+              "when": "rebarmobs:lasso_type:minecraft:guardian",
+              "model": {
+                "type": "model",
+                "model": "rebarmobs:item/tools/mobs/guardian"
+              }
+            },
+            {
+              "when": "rebarmobs:lasso_type:minecraft:horse",
+              "model": {
+                "type": "model",
+                "model": "rebarmobs:item/tools/mobs/horse"
+              }
+            },
+            {
+              "when": "rebarmobs:lasso_type:minecraft:iron_golem",
+              "model": {
+                "type": "model",
+                "model": "rebarmobs:item/tools/mobs/iron_golem"
+              }
+            },
+            {
+              "when": "rebarmobs:lasso_type:minecraft:llama",
+              "model": {
+                "type": "model",
+                "model": "rebarmobs:item/tools/mobs/llama"
+              }
+            },
+            {
+              "when": "rebarmobs:lasso_type:minecraft:mooshroom",
+              "model": {
+                "type": "model",
+                "model": "rebarmobs:item/tools/mobs/mooshroom"
+              }
+            },
+            {
+              "when": "rebarmobs:lasso_type:minecraft:mule",
+              "model": {
+                "type": "model",
+                "model": "rebarmobs:item/tools/mobs/mule"
+              }
+            },
+            {
+              "when": "rebarmobs:lasso_type:minecraft:nautilus",
+              "model": {
+                "type": "model",
+                "model": "rebarmobs:item/tools/mobs/nautilus"
+              }
+            },
+            {
+              "when": "rebarmobs:lasso_type:minecraft:ocelot",
+              "model": {
+                "type": "model",
+                "model": "rebarmobs:item/tools/mobs/ocelot"
+              }
+            },
+            {
+              "when": "rebarmobs:lasso_type:minecraft:panda",
+              "model": {
+                "type": "model",
+                "model": "rebarmobs:item/tools/mobs/panda"
+              }
+            },
+            {
+              "when": "rebarmobs:lasso_type:minecraft:parrot",
+              "model": {
+                "type": "model",
+                "model": "rebarmobs:item/tools/mobs/parrot"
+              }
+            },
+            {
+              "when": "rebarmobs:lasso_type:minecraft:pig",
+              "model": {
+                "type": "model",
+                "model": "rebarmobs:item/tools/mobs/pig"
+              }
+            },
+            {
+              "when": "rebarmobs:lasso_type:minecraft:polar_bear",
+              "model": {
+                "type": "model",
+                "model": "rebarmobs:item/tools/mobs/polar_bear"
+              }
+            },
+            {
+              "when": "rebarmobs:lasso_type:minecraft:pufferfish",
+              "model": {
+                "type": "model",
+                "model": "rebarmobs:item/tools/mobs/pufferfish"
+              }
+            },
+            {
+              "when": "rebarmobs:lasso_type:minecraft:rabbit",
+              "model": {
+                "type": "model",
+                "model": "rebarmobs:item/tools/mobs/rabbit"
+              }
+            },
+            {
+              "when": "rebarmobs:lasso_type:minecraft:salmon",
+              "model": {
+                "type": "model",
+                "model": "rebarmobs:item/tools/mobs/salmon"
+              }
+            },
+            {
+              "when": "rebarmobs:lasso_type:minecraft:sheep",
+              "model": {
+                "type": "model",
+                "model": "rebarmobs:item/tools/mobs/sheep"
+              }
+            },
+            {
+              "when": "rebarmobs:lasso_type:minecraft:skeleton_horse",
+              "model": {
+                "type": "model",
+                "model": "rebarmobs:item/tools/mobs/skeleton_horse"
+              }
+            },
+            {
+              "when": "rebarmobs:lasso_type:minecraft:sniffer",
+              "model": {
+                "type": "model",
+                "model": "rebarmobs:item/tools/mobs/sniffer"
+              }
+            },
+            {
+              "when": "rebarmobs:lasso_type:minecraft:squid",
+              "model": {
+                "type": "model",
+                "model": "rebarmobs:item/tools/mobs/squid"
+              }
+            },
+            {
+              "when": "rebarmobs:lasso_type:minecraft:sulfur_cube",
+              "model": {
+                "type": "model",
+                "model": "rebarmobs:item/tools/mobs/sulfur_cube"
+              }
+            },
+            {
+              "when": "rebarmobs:lasso_type:minecraft:tadpole",
+              "model": {
+                "type": "model",
+                "model": "rebarmobs:item/tools/mobs/tadpole"
+              }
+            },
+            {
+              "when": "rebarmobs:lasso_type:minecraft:trader_llama",
+              "model": {
+                "type": "model",
+                "model": "rebarmobs:item/tools/mobs/trader_llama"
+              }
+            },
+            {
+              "when": "rebarmobs:lasso_type:minecraft:tropical_fish",
+              "model": {
+                "type": "model",
+                "model": "rebarmobs:item/tools/mobs/tropical_fish"
+              }
+            },
+            {
+              "when": "rebarmobs:lasso_type:minecraft:turtle",
+              "model": {
+                "type": "model",
+                "model": "rebarmobs:item/tools/mobs/turtle"
+              }
+            },
+            {
+              "when": "rebarmobs:lasso_type:minecraft:zombie_horse",
+              "model": {
+                "type": "model",
+                "model": "rebarmobs:item/tools/mobs/zombie_horse"
+              }
+            },
+            {
+              "when": "rebarmobs:lasso_type:minecraft:zombie_nautilus",
+              "model": {
+                "type": "model",
+                "model": "rebarmobs:item/tools/mobs/zombie_nautilus"
+              }
+            }
+          ],
+          "fallback": {
+            "type": "model",
+            "model": "rebarmobs:item/tools/diamond_lasso"
+          }
+        } 
+      }
+    ],
+    "fallback": {
+      "type": "model",
+      "model": "rebarmobs:item/tools/diamond_lasso"
+    }
+  }
+}

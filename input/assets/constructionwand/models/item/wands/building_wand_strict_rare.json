@@ -1,0 +1,6 @@
+{
+  "parent": "item/handheld",
+  "textures": {
+    "layer0": "constructionwand:item/wands/building_wand_strict_rare"
+  }
+}

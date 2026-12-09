@@ -1,6 +1,6 @@
 {
 	"parent": "block/cube_all",
-	"author": "Pandicka",
+	"author": "dongji",
 	"textures": {
 		"all": "pylon:block/resources/charcoal_block"
 	},

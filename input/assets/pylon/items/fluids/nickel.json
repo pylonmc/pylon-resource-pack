@@ -1,8 +1,14 @@
 {
   "author": "Pandicka",
-  "vanilla": "minecraft:white_terracotta",
+  "vanilla": "minecraft:light_gray_concrete",
   "model":{
     "type": "model",
-    "model": "pylon:block/fluids/nickel"
+    "model": "pylon:block/fluids/lava_still",
+    "tints": [
+      {
+        "type": "constant",
+        "value": 13948621
+      }
+    ]
   }
 }

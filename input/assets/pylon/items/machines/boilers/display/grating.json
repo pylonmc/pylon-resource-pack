@@ -1,0 +1,6 @@
+{
+  "author": "Pandicka",
+  "vanilla": "minecraft:copper_bars",
+  "id": "large_boiler:grating",
+  "model": "pylon:item/components/air"
+}

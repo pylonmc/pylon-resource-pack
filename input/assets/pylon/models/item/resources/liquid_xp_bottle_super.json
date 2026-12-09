@@ -1,0 +1,7 @@
+{
+	"parent": "pylon:item/resources/liquid_xp_bottle",
+	"author": "Pandicka",
+	"textures": {
+		"layer0": "pylon:item/resources/xp_bottle_super"
+	}
+}

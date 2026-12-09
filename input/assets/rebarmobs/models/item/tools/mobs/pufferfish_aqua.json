@@ -1,0 +1,7 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "rebarmobs:item/tools/mobs/pufferfish",
+    "layer1": "rebarmobs:item/tools/mobs/lassoed_aqua"
+  }
+}

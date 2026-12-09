@@ -1,0 +1,6 @@
+{
+    "author": "Pandicka",
+    "vanilla": "minecraft:yellow_terracotta",
+    "id": "collimator_pillar:display",
+    "model": "pylon:block/machines/simple_machines/display/collimator_pillar_display"
+}

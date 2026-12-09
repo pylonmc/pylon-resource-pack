@@ -1,0 +1,6 @@
+{
+  "author": "Pandicka",
+  "vanilla": "minecraft:orange_terracotta",
+  "id": "large_boiler:panel",
+  "model": "pylon:block/machines/boilers/bricks"
+}

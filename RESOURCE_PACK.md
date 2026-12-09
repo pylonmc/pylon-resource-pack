@@ -12,11 +12,9 @@
 # Pylon
 
 ### ❌ Untouched
-- Simple Machines - Crucible
 - Smelting - Bronze Anvil
 - Diesel Production - all
 - Building - Immobilizer
-- Creative Items - all
 
 ### ⏳ In Progress
 - Components - Hatches, Cannon Chamber
@@ -40,3 +38,18 @@
 - Cargo (mostly)
 - Diesel Machines (mostly)
 - Building (mostly)
+
+# RebarMobs
+### ✔️ Fully Supported
+
+# RebarWrench
+### ✔️ Fully Supported
+
+# Construction Wands
+### ✔️ Fully Supported
+
+# Galactipylon
+### ⏳ In Progress
+
+# DoraMachines
+### ⏳ In Progress
