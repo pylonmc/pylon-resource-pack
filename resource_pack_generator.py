@@ -427,7 +427,7 @@ for namespace in os.listdir(os.path.join(INPUT_DIR, "assets")):
                 "model": modelPath
             })
 
-        def build_select_from_cases(cases_list, propertyKeys, index=0):
+        def build_select_from_cases(data, cases_list, propertyKeys, index=0):
             if index >= len(propertyKeys):
                 return None
 
@@ -438,6 +438,12 @@ for namespace in os.listdir(os.path.join(INPUT_DIR, "assets")):
                 "index": index + 1, # plus one because the first index is the block model id itself
                 "cases": []
             }
+
+            if "fallback" in data:
+                select["fallback"] = {
+                    "type": "minecraft:model",
+                    "model": data["fallback"]
+                }
 
             groups = {}
             for case in cases_list:
@@ -480,7 +486,8 @@ for namespace in os.listdir(os.path.join(INPUT_DIR, "assets")):
                 "model": cases[0]["model"]
             }
         else:
-            blockModel = build_select_from_cases(cases, allPropertyKeys, 0)
+            blockModel = build_select_from_cases(blockData, cases, allPropertyKeys, 0)
+        
         blockModelDefinition["case"]["model"] = blockModel
         blockModelDefinitions.append(blockModelDefinition)
 
