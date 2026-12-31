@@ -469,7 +469,7 @@ for namespace in os.listdir(os.path.join(INPUT_DIR, "assets")):
                         }
                     }
                 else:
-                    sub_select = build_select_from_cases(group, propertyKeys, index + 1)
+                    sub_select = build_select_from_cases(data, group, propertyKeys, index + 1)
                     if sub_select is None:
                         continue
                     case_entry = {
