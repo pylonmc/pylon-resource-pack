@@ -1,7 +1,6 @@
-import os
-import json
 import copy
-import shutil
+import json
+import os
 import zipfile
 
 """
@@ -65,44 +64,46 @@ if os.path.exists(settingsPath):
         settings = json.load(f)
 
 logWarnings = True
-deleteTemp = False
 
-tempDir = os.path.join(OUTPUT_DIR, "temp")
-if os.path.exists(tempDir):
-    for root, dirs, files in os.walk(tempDir, topdown=False):
-        for name in files:
-            os.remove(os.path.join(root, name))
-        for name in dirs:
-            os.rmdir(os.path.join(root, name))
-else:
-    os.makedirs(tempDir)
+copiedFiles = {} # path : path of the input file to copy
+generatedFiles = {} # path : generated text contents
+
+os.makedirs(OUTPUT_DIR, exist_ok=True)
 outputPath = os.path.join(OUTPUT_DIR, f"{settings['name']}.zip")
 
-# unpack template/items/items.zip into template/items
-if os.path.exists(os.path.join(TEMPLATE_DIR, "items", "items.zip")):
-    with zipfile.ZipFile(os.path.join(TEMPLATE_DIR, "items", "items.zip"), 'r') as zf:
-        zf.extractall(os.path.join(TEMPLATE_DIR, "items"))
+itemTemplates = None
+itemTemplatesPath = os.path.join(TEMPLATE_DIR, "items", "items.zip")
+if os.path.exists(itemTemplatesPath):
+    itemTemplates = zipfile.ZipFile(itemTemplatesPath, 'r')
 else:
     if logWarnings:
-        print(f"Warning: Template items.zip does not exist. (The generator may not work properly without it.)")
+        print("Warning: Template items.zip does not exist. (The generator may not work properly without it.)")
 
 blockModelDefinitions = []
 itemModelDefinitions = {}
 
 ## Generator Methods
-def get_template(templatePath):
-    file_path = os.path.join(TEMPLATE_DIR, f"{templatePath}.json")
-    if not os.path.exists(file_path):
-        if logWarnings:
-            print(f"Warning: Template {templatePath} ('{file_path}') does not exist, skipping.")
-        return None
-    with open(file_path, 'r') as f:
-        return json.load(f)
+def get_item_template(itemName):
+    if itemTemplates is not None:
+        try:
+            return json.loads(itemTemplates.read(f"{itemName}.json"))
+        except KeyError:
+            pass # not in the zip
+
+    if logWarnings:
+        print(f"Warning: Item template '{itemName}.json' does not exist in '{itemTemplatesPath}', skipping.")
+
+    return None
+
+def get_zip_path(assetPath):
+    namespace, path = assetPath.split(':') if ':' in assetPath else ('minecraft', assetPath)
+
+    return f"assets/{namespace}/{path}"
 
 def asset_saved(assetPath):
-    namespace, path = assetPath.split(':') if ':' in assetPath else ('minecraft', assetPath)
-    file_path = os.path.join(tempDir, "assets", namespace, path)
-    return os.path.exists(file_path)
+    zip_path = get_zip_path(assetPath)
+
+    return zip_path in copiedFiles or zip_path in generatedFiles
 
 def asset_exists(assetPath):
     namespace, path = assetPath.split(':') if ':' in assetPath else ('minecraft', assetPath)
@@ -110,19 +111,13 @@ def asset_exists(assetPath):
     if os.path.exists(file_path):
         return True
 
-    file_path = os.path.join(tempDir, "assets", namespace, path)
-    return os.path.exists(file_path)
+    return asset_saved(assetPath)
 
 def save_asset(assetPath, data):
     if asset_saved(assetPath):
         return
 
-    namespace, path = assetPath.split(':') if ':' in assetPath else ('minecraft', assetPath)
-    file_path = os.path.join(tempDir, "assets", namespace, path)
-
-    os.makedirs(os.path.dirname(file_path), exist_ok=True)
-    with open(file_path, 'w') as f:
-        json.dump(data, f, indent=None)
+    generatedFiles[get_zip_path(assetPath)] = json.dumps(data)
 
 modelCache = {}
 def get_model(modelPath, logWarnings=logWarnings):
@@ -132,26 +127,28 @@ def get_model(modelPath, logWarnings=logWarnings):
 
     file_path = os.path.join(INPUT_DIR, "assets", namespace, "models", f"{path}.json")
     if not os.path.exists(file_path):
-        output_file_path = os.path.join(tempDir, "assets", namespace, "models", f"{path}.json")
-        if os.path.exists(output_file_path):
-            with open(output_file_path, 'r') as f:
-                model = json.load(f)
-                modelCache[modelPath] = model
-                return copy.deepcopy(model)
+        zip_path = f"assets/{namespace}/models/{path}.json"
+        if zip_path in generatedFiles:
+            model = json.loads(generatedFiles[zip_path])
+            modelCache[modelPath] = model
+
+            return copy.deepcopy(model)
 
         if logWarnings:
             print(f"Warning: model {modelPath} ('{file_path}') does not exist, skipping.")
+
         return None
 
     with open(file_path, 'r') as f:
         model = json.load(f)
         modelCache[modelPath] = model
+
         return copy.deepcopy(model)
-        
 
 def save_model(modelPath, model):
     namespace, path = modelPath.split(':') if ':' in modelPath else ('minecraft', modelPath)
     asset_path = f"{namespace}:models/{path}"
+
     save_asset(f"{asset_path}.json", model)
 
 def texture_ever_exists(texturePath):
@@ -159,23 +156,27 @@ def texture_ever_exists(texturePath):
     name = path.split('/')[-1] if '/' in path else path
     path = path.rsplit('/', 1)[0] if '/' in path else ''
     file_path = os.path.join(INPUT_DIR, "assets", namespace, "textures", path)
+
     if os.path.exists(os.path.join(file_path, f"{name}.png")):
         return True
 
     for _, _, files in os.walk(file_path):
         if f"{name}.png" in files:
             return True
+
     return False
 
 def find_texture(texturePath):
     namespace, path = texturePath.split(':') if ':' in texturePath else ('minecraft', texturePath)
     name = path.split('/')[-1] if '/' in path else path
     path = path.rsplit('/', 1)[0] if '/' in path else ''
+
     # Check the expected location under textures/<path>
     textures_dir = os.path.join(INPUT_DIR, "assets", namespace, "textures", path)
     if os.path.exists(os.path.join(textures_dir, f"{name}.png")):
         # Return resource path relative to the textures folder (no 'textures/' prefix)
         rel = os.path.join(path, name).replace(os.sep, '/') if path else name
+
         return f"{namespace}:{rel}"
 
     # If not found at the expected location, search the whole textures folder for the file
@@ -184,23 +185,28 @@ def find_texture(texturePath):
         if f"{name}.png" in files:
             rel_path = os.path.relpath(root, search_root)
             rel = os.path.join(rel_path, name).replace(os.sep, '/') if rel_path != '.' else name
+
             return f"{namespace}:{rel}"
+
     return None
 
 def save_item_definition(itemPath, itemDef):
     namespace, itemId = itemPath.split(':') if ':' in itemPath else ('minecraft', itemPath)
+
     save_asset(f"{namespace}:items/{itemId}.json", itemDef)
 
 def create_block_model_variant(name, variant, displayType):
     if "uvlock" in variant or "weight" in variant:
         if logWarnings:
             print(f"Warning: Block variant {name} contains uvlock or weight, which are not supported, skipping.")
+
         return None
-    
+
     modelPath = variant["model"]
     model = get_model(modelPath, False)
     if model is None:
         namespace, path = modelPath.split(':') if ':' in modelPath else ('minecraft', modelPath)
+
         if texture_ever_exists(f"{namespace}:{path}"):
             texturePath = find_texture(f"{namespace}:{path}")
             modelPath = f"{namespace}:{path}"
@@ -214,21 +220,26 @@ def create_block_model_variant(name, variant, displayType):
                     "fixed": {}
                 }
             }
+
             if "author" in variant:
                 model["author"] = variant["author"]
+
             save_model(modelPath, model)
         else:
             if logWarnings:
                 print(f"Warning: Block variant {name} root model {modelPath} could not be found, skipping.")
+
             return None
 
-    if "x" in variant or "y" in variant or "z" in variant:        
+    if "x" in variant or "y" in variant or "z" in variant:
         if "x" in variant:
             x_rot = variant["x"] % 360
             modelPath += f"_x{x_rot}"
+
         if "y" in variant:
             y_rot = variant["y"] % 360
             modelPath += f"_y{y_rot}"
+
         if "z" in variant:
             z_rot = variant["z"] % 360
             modelPath += f"_z{z_rot}"
@@ -236,28 +247,33 @@ def create_block_model_variant(name, variant, displayType):
         if not get_model(modelPath, False) is None:
             return modelPath # already exists
 
-        display = model["display"] if "display" in model else {}
-        fixed_display = display[displayType] if displayType in display else {}
-        fixed_rotation = fixed_display["rotation"] if "rotation" in fixed_display else [0, 0, 0]
+        display = model.get("display", {})
+        fixed_display = display.get(displayType, {}) if displayType in display else {}
+        fixed_rotation = fixed_display.get("rotation", [0, 0, 0])
+
         if "x" in variant:
             x_rot = variant["x"] % 360
             fixed_rotation[0] = (fixed_rotation[0] + x_rot) % 360
+
         if "y" in variant:
             y_rot = variant["y"] % 360
             fixed_rotation[1] = (fixed_rotation[1] + y_rot) % 360
+
         if "z" in variant:
             z_rot = variant["z"] % 360
             fixed_rotation[2] = (fixed_rotation[2] + z_rot) % 360
+
         fixed_display["rotation"] = fixed_rotation
         display[displayType] = fixed_display
         model["display"] = display
+
         save_model(modelPath, model)
     else:
         save_model(modelPath, model)
-    
+
 
     return modelPath
-        
+
 ## First copy over all non block/item definitions (as these are only used to generate actual assets, they are not directly assets themselves):
 for namespace in os.listdir(os.path.join(INPUT_DIR, "assets")):
     namespacePath = os.path.join(INPUT_DIR, "assets", namespace)
@@ -269,26 +285,23 @@ for namespace in os.listdir(os.path.join(INPUT_DIR, "assets")):
             relDir = os.path.relpath(root, namespacePath)
             relFile = os.path.join(relDir, file) if relDir != '.' else file
             relFile = relFile.replace("\\", "/")
-            if relFile.startswith("blocks/") or relFile.startswith("items/"):
+
+            if relFile.startswith(("blocks/", "items/")):
                 continue
 
-            inputFilePath = os.path.join(root, file)
-            outputFilePath = os.path.join(tempDir, "assets", namespace, relFile)
-            os.makedirs(os.path.dirname(outputFilePath), exist_ok=True)
-            shutil.copyfile(inputFilePath, outputFilePath)
+            copiedFiles[f"assets/{namespace}/{relFile}"] = os.path.join(root, file)
 
 for file in os.listdir(INPUT_DIR):
     inputFilePath = os.path.join(INPUT_DIR, file)
+
     if os.path.isfile(inputFilePath) and file != "assets" and file != "settings.json":
-        outputFilePath = os.path.join(tempDir, file)
         if file == "pack.mcmeta":
             with open(inputFilePath, 'r', encoding='utf-8') as f:
                 contents = f.read()
-            contents = contents.replace("{version}", str(settings.get("version", "")))
-            with open(outputFilePath, 'w', encoding='utf-8', newline='\n') as f:
-                f.write(contents)
+
+            generatedFiles[file] = contents.replace("{version}", str(settings.get("version", "")))
         else:
-            shutil.copyfile(inputFilePath, outputFilePath)
+            copiedFiles[file] = inputFilePath
 
 
 ## Generate from blockstate files:
@@ -307,6 +320,7 @@ for namespace in os.listdir(os.path.join(INPUT_DIR, "assets")):
             relDir = os.path.relpath(root, blocksPath)
             relFile = os.path.join(relDir, file) if relDir != '.' else file
             relFile = relFile.replace("\\", "/")
+
             if os.path.isfile(os.path.join(root, file)):
                 blockStates.append(relFile)
 
@@ -314,6 +328,7 @@ for namespace in os.listdir(os.path.join(INPUT_DIR, "assets")):
         if not blockFile.endswith(".json"):
             if logWarnings:
                 print(f"Warning: Block file {blockFile} is not a json file, skipping.")
+
             continue
 
         blockFilePath = os.path.join(blocksPath, blockFile)
@@ -323,20 +338,26 @@ for namespace in os.listdir(os.path.join(INPUT_DIR, "assets")):
         if "multipart" in blockData:
             if logWarnings:
                 print(f"Warning: Block file {blockFilePath} contains multipart definitions, which are not yet supported, skipping.")
+
             continue
 
         if "variants" in blockData and (not isinstance(blockData["variants"], dict) or len(blockData["variants"]) == 0):
             if logWarnings:
                 print(f"Warning: Block file {blockFilePath} does not contain valid variants, skipping.")
+
             continue
-        variants = blockData["variants"] if "variants" in blockData else {}
+
+        variants = blockData.get("variants", {})
 
         if len(variants) > 1 and ("properties" not in blockData or not isinstance(blockData["properties"], list)):
             if logWarnings:
                 print(f"Warning: Block file {blockFilePath} does not contain a list of possible properties, skipping.")
+
             continue
-        allPropertyKeys = blockData["properties"] if "properties" in blockData else []
+
+        allPropertyKeys = blockData.get("properties", [])
         allPropertyValues = {}
+
         for key in allPropertyKeys:
             allPropertyValues[key] = []
 
@@ -344,22 +365,25 @@ for namespace in os.listdir(os.path.join(INPUT_DIR, "assets")):
         blockName = blockPath.split('/')[-1] if '/' in blockPath else blockPath
         blockNamespace = namespace
         blockId = blockName
+
         if "id" in blockData:
             blockId = blockData["id"]
+
         if "namespace" in blockData:
             blockNamespace = blockData["namespace"]
-        blockKey = f"{blockNamespace}:{blockId}"
 
+        blockKey = f"{blockNamespace}:{blockId}"
         blockModel = {}
         blockModelDefinition = {
-            "vanilla": blockData["vanilla"] if "vanilla" in blockData else "air",
+            "vanilla": blockData.get("vanilla", "air"),
             "case": {
                 "when": blockKey
             }
         }
+
         cases = []
 
-        displayType = blockData["display"] if "display" in blockData else "fixed"
+        displayType = blockData.get("display", "fixed")
 
         if (variants == {}) :
             modelPath = f"{namespace}:block/{blockName}"
@@ -368,7 +392,7 @@ for namespace in os.listdir(os.path.join(INPUT_DIR, "assets")):
             else:
                 modelPath = f"{namespace}:block/{blockPath}"
                 model = get_model(modelPath, False)
-            
+
             if model is None:
                 if texture_ever_exists(f"{namespace}:block/{blockName}"):
                     texturePath = find_texture(f"{namespace}:block/{blockName}")
@@ -383,14 +407,17 @@ for namespace in os.listdir(os.path.join(INPUT_DIR, "assets")):
                             "fixed": {}
                         }
                     }
+
                     if "author" in blockData:
                         model["author"] = blockData["author"]
+
                     save_model(modelPath, model)
                 else:
                     if logWarnings:
                         print(f"Warning: Block file {blockFilePath} does not contain any variants and no model or texture to generate a model could be found for it, skipping.")
+
                     continue
-            
+
             variants[""] = {
                 "model": modelPath
             }
@@ -399,6 +426,7 @@ for namespace in os.listdir(os.path.join(INPUT_DIR, "assets")):
             if "model" not in variant:
                 if logWarnings:
                     print(f"Warning: Block variant {name} does not contain a model, skipping.")
+
                 continue
 
             if "author" in blockData:
@@ -409,12 +437,15 @@ for namespace in os.listdir(os.path.join(INPUT_DIR, "assets")):
                 if '=' not in prop:
                     if name != "" and logWarnings:
                         print(f"Warning: Block variant {name} contains invalid property {prop}, skipping.")
+
                     continue
+
                 key, value = prop.split('=')
                 properties[key] = value
-                if key not in allPropertyKeys:
-                    if logWarnings:
-                        print(f"Warning: Block variant {name} contains property {key} which is not in the block's property list, ignoring it.")
+
+                if key not in allPropertyKeys and logWarnings:
+                    print(f"Warning: Block variant {name} contains property {key} which is not in the block's property list, ignoring it.")
+
                 if value not in allPropertyValues[key]:
                     allPropertyValues[key].append(value)
 
@@ -452,14 +483,15 @@ for namespace in os.listdir(os.path.join(INPUT_DIR, "assets")):
                     if logWarnings:
                         print(f"Warning: Case {case} does not contain property {key}, skipping.")
                     continue
+
                 groups.setdefault(value, []).append(case)
 
             for value, group in groups.items():
                 if index == len(propertyKeys) - 1:
                     models = {c["model"] for c in group}
-                    if len(models) > 1:
-                        if logWarnings:
-                            print(f"Warning: Multiple models for property {key}={value} at leaf, using first.")
+                    if len(models) > 1 and logWarnings:
+                        print(f"Warning: Multiple models for property {key}={value} at leaf, using first.")
+
                     model_choice = next(iter(models))
                     case_entry = {
                         "when": f"{key}={value}",
@@ -472,10 +504,12 @@ for namespace in os.listdir(os.path.join(INPUT_DIR, "assets")):
                     sub_select = build_select_from_cases(data, group, propertyKeys, index + 1)
                     if sub_select is None:
                         continue
+
                     case_entry = {
                         "when": f"{key}={value}",
                         "model": sub_select
                     }
+
                 select["cases"].append(case_entry)
 
             return select if select["cases"] else None
@@ -487,7 +521,7 @@ for namespace in os.listdir(os.path.join(INPUT_DIR, "assets")):
             }
         else:
             blockModel = build_select_from_cases(blockData, cases, allPropertyKeys, 0)
-        
+
         blockModelDefinition["case"]["model"] = blockModel
         blockModelDefinitions.append(blockModelDefinition)
 
@@ -498,14 +532,15 @@ for modelDef in blockModelDefinitions:
     if not ":" in vanillaItem:
         vanillaItem = f"minecraft:{vanillaItem}"
 
-    vanillaDefinition = itemModelDefinitions[vanillaItem] if vanillaItem in itemModelDefinitions else {
+    vanillaDefinition = itemModelDefinitions.get(vanillaItem, {
         "model": {
             "type": "minecraft:select",
             "property": "custom_model_data",
             "index": 0,
             "cases": []
         }
-    }
+    })
+
     vanillaDefinition["model"]["cases"].append(modelDef["case"])
     itemModelDefinitions[vanillaItem] = vanillaDefinition
 
@@ -526,6 +561,7 @@ for namespace in os.listdir(os.path.join(INPUT_DIR, "assets")):
             relDir = os.path.relpath(root, itemsPath)
             relFile = os.path.join(relDir, file) if relDir != '.' else file
             relFile = relFile.replace("\\", "/")
+
             if os.path.isfile(os.path.join(root, file)):
                 itemFiles.append(relFile)
 
@@ -533,9 +569,11 @@ for namespace in os.listdir(os.path.join(INPUT_DIR, "assets")):
         if not itemFile.endswith(".json"):
             if logWarnings:
                 print(f"Warning: Item file {itemFile} is not a json file, skipping.")
+
             continue
 
         itemFilePath = os.path.join(itemsPath, itemFile)
+
         with open(itemFilePath, 'r') as f:
             itemData = json.load(f)
 
@@ -543,46 +581,55 @@ for namespace in os.listdir(os.path.join(INPUT_DIR, "assets")):
         itemName = itemPath.split('/')[-1] if '/' in itemPath else itemPath
         itemNamespace = namespace
         itemId = itemName
+
         if "id" in itemData:
             itemId = itemData["id"]
+
         if "namespace" in itemData:
             itemNamespace = itemData["namespace"]
+
         itemKey = f"{itemNamespace}:{itemId}"
-        
+
         if "vanilla" not in itemData or not isinstance(itemData["vanilla"], str):
             if logWarnings:
                 print(f"Warning: Item file {itemFilePath} does not contain a valid vanilla item id, skipping.")
+
             continue
+
         vanillaItem = itemData["vanilla"]
         if not ":" in vanillaItem:
             vanillaItem = f"minecraft:{vanillaItem}"
 
-        vanillaDefinition = itemModelDefinitions[vanillaItem] if vanillaItem in itemModelDefinitions else {
+        vanillaDefinition = itemModelDefinitions.get(vanillaItem, {
             "model": {
                 "type": "minecraft:select",
                 "property": "custom_model_data",
                 "index": 0,
                 "cases": []
             }
-        }
-        vanillaCases = vanillaDefinition["model"]["cases"] if "cases" in vanillaDefinition["model"] else []
-        
+        })
+
+        vanillaCases = vanillaDefinition["model"].get("cases", [])
+
         if "fallback" in itemData:
-            if "fallback" in vanillaDefinition:
-                if logWarnings:
-                    print(f"Warning: Item file {itemFilePath} contains a fallback but one is already defined for {vanillaItem}, overwriting fallback {vanillaDefinition['fallback']}.")
+            if "fallback" in vanillaDefinition and logWarnings:
+                print(f"Warning: Item file {itemFilePath} contains a fallback but one is already defined for {vanillaItem}, overwriting fallback {vanillaDefinition['fallback']}.")
+
             vanillaDefinition["fallback"] = itemData["fallback"]
 
         if "oversized_in_gui" in itemData:
             if itemData["oversized_in_gui"] != True:
                 if logWarnings:
                     print(f"Warning: Item file {itemFilePath} contains invalid oversized_in_gui value (should only ever be 'true'), skipping.")
+
                 continue
+
             vanillaDefinition["oversized_in_gui"] = True
-        
+
         case = None
         if "model" in itemData:
             model = itemData["model"]
+
             if isinstance(model, dict):
                 # TODO: validate model definition somehow
                 case = {
@@ -591,6 +638,7 @@ for namespace in os.listdir(os.path.join(INPUT_DIR, "assets")):
                 }
             elif isinstance(model, str):
                 get_model(model, True)
+
                 case = {
                     "when": f"{itemKey}",
                     "model": {
@@ -601,9 +649,11 @@ for namespace in os.listdir(os.path.join(INPUT_DIR, "assets")):
             else:
                 if logWarnings:
                     print(f"Warning: Item file {itemFilePath} contains invalid model value (should be a full definition or inlined model reference), skipping.")
+
                 continue
         else:
             modelPath = f"{namespace}:item/{itemName}"
+
             if (get_model(modelPath, False) is not None):
                 model = get_model(modelPath, False)
             else:
@@ -612,6 +662,7 @@ for namespace in os.listdir(os.path.join(INPUT_DIR, "assets")):
 
             if model is None:
                 modelPath = f"{namespace}:block/{itemName}"
+
                 if (get_model(modelPath, False) is not None):
                     model = get_model(modelPath, False)
                 else:
@@ -623,7 +674,9 @@ for namespace in os.listdir(os.path.join(INPUT_DIR, "assets")):
                         model["display"]["fixed"] = {
                             "scale": [0.5, 0.5, 0.5]
                         }
+
                         modelPath = f"{namespace}:item/{itemPath}"
+
                         save_model(modelPath, model)
                     case = {
                         "when": f"{itemKey}",
@@ -642,9 +695,12 @@ for namespace in os.listdir(os.path.join(INPUT_DIR, "assets")):
                             "particle": texturePath
                         }
                     }
+
                     if "author" in itemData:
                         model["author"] = itemData["author"]
+
                     save_model(modelPath, model)
+
                     case = {
                         "when": f"{itemKey}",
                         "model": {
@@ -661,9 +717,12 @@ for namespace in os.listdir(os.path.join(INPUT_DIR, "assets")):
                             "all": texturePath
                         }
                     }
+
                     if "author" in itemData:
                         model["author"] = itemData["author"]
+
                     save_model(modelPath, model)
+
                     case = {
                         "when": f"{itemKey}",
                         "model": {
@@ -674,6 +733,7 @@ for namespace in os.listdir(os.path.join(INPUT_DIR, "assets")):
                 else:
                     if logWarnings:
                         print(f"Warning: Item file {itemFilePath} does not contain a model and no model or texture to generate a model could be found for it, skipping.")
+
                     continue
             else:
                 case = {
@@ -689,34 +749,42 @@ for namespace in os.listdir(os.path.join(INPUT_DIR, "assets")):
             if not isinstance(tints, list) or len(tints) == 0:
                 if logWarnings:
                     print(f"Warning: Item file {itemFilePath} contains invalid tints value (should be a non-empty list), skipping.")
+
                 continue
-            elif not case["model"]["type"] == "minecraft:model":
+            elif case["model"]["type"] != "minecraft:model":
                 if logWarnings:
                     print(f"Warning: Item file {itemFilePath} contains tints but its model type is not 'minecraft:model', skipping.")
+
                 continue
             else:
                 case["model"]["tints"] = tints
-        
+
         if "create_trims" in itemData:
             trimType = itemData["create_trims"]
+
             if trimType not in TRIM_TYPES:
                 if logWarnings:
                     print(f"Warning: Item file {itemFilePath} contains invalid trimmable type {trimType} (must be one of {TRIM_TYPES}), skipping.")
+
                 continue
             elif case["model"]["type"] != "minecraft:model":
                 if logWarnings:
                     print(f"Warning: Item file {itemFilePath} contains trimmable value but its model type is not 'minecraft:model', skipping.")
+
                 continue
 
             modelPath = case["model"]["model"]
             model = get_model(modelPath)
+
             if model is None:
                 if logWarnings:
                     print(f"Warning: Item file {itemFilePath} trimmable model {modelPath} could not be found, skipping.")
+
                 continue
             elif "parent" not in model or model["parent"] != "item/generated":
                 if logWarnings:
                     print(f"For automatic trims, item model {modelPath} must have parent 'item/generated', skipping.")
+
                 continue
 
             trimCases = []
@@ -733,15 +801,17 @@ for namespace in os.listdir(os.path.join(INPUT_DIR, "assets")):
             for trim in TRIMS:
                 trimModelPath = f"{modelPath}_trim_{trim}"
                 trimModel = copy.deepcopy(model)
-                
+
                 particleLayer = None
                 if "particle" in trimModel["textures"]:
                     particleLayer = trimModel["textures"].pop("particle")
+
                 trimModel["textures"][f"layer{len(trimModel['textures'])}"] = f"trims/items/{trimType}_trim_{trim}"
                 if particleLayer is not None:
                     trimModel["textures"]["particle"] = particleLayer
-                
+
                 save_model(trimModelPath, trimModel)
+
                 trimCases.append({
                     "when": trim,
                     "model": {
@@ -749,24 +819,28 @@ for namespace in os.listdir(os.path.join(INPUT_DIR, "assets")):
                         "model": trimModelPath
                     }
                 })
-        
+
         vanillaCases.append(case)
         vanillaDefinition["model"]["cases"] = vanillaCases
         itemModelDefinitions[vanillaItem] = vanillaDefinition
-                    
+
 # Then create each item definition
 for itemPath, itemDef in itemModelDefinitions.items():
     namespace, itemName = itemPath.split(':') if ':' in itemPath else ('minecraft', itemPath)
+
     if "fallback" not in itemDef["model"]:
-        template = get_template(f"items/{itemName}")
+        template = get_item_template(itemName)
         if template is None:
             template = {"model": {"type": "minecraft:model", "model": f"minecraft:item/{itemName}"} }
+
         itemDef["model"]["fallback"] = template["model"]
+
     save_item_definition(itemPath, itemDef)
 
 # Add the atlas appends
 itemAtlasSources = []
 blockAtlasSources = []
+
 # find all textures under assets/<namespace>/textures/item and assets/<namespace>/textures/block
 for namespace in os.listdir(os.path.join(INPUT_DIR, "assets")):
     namespacePath = os.path.join(INPUT_DIR, "assets", namespace)
@@ -782,8 +856,10 @@ for namespace in os.listdir(os.path.join(INPUT_DIR, "assets")):
             relDir = os.path.relpath(root, texturesPath)
             relFile = os.path.join(relDir, file) if relDir != '.' else file
             relFile = relFile.replace("\\", "/")
+
             if not file.endswith(".png"):
                 continue
+
             if relFile.startswith("item/"):
                 itemAtlasSources.append({
                     "type": "single",
@@ -806,31 +882,14 @@ save_asset("minecraft:atlases/blocks.json", {
 if os.path.exists(outputPath):
     if logWarnings:
         print(f"Warning: Output file {outputPath} already exists, overwriting.")
+
     os.remove(outputPath)
 
 with zipfile.ZipFile(outputPath, 'w', zipfile.ZIP_DEFLATED) as zf:
-    for root, dirs, files in os.walk(tempDir):
-        for file in files:
-            filePath = os.path.join(root, file)
-            arcname = os.path.relpath(filePath, tempDir)
-            zf.write(filePath, arcname)
+    for zipPath, inputFilePath in copiedFiles.items():
+        zf.write(inputFilePath, zipPath)
+
+    for zipPath, contents in generatedFiles.items():
+        zf.writestr(zipPath, contents)
 
 print(f"Resource pack '{settings['name']}' version {settings['version']} generated at '{outputPath}'.")
-
-# clean up temp files
-if os.path.exists(tempDir) and deleteTemp:
-    for root, dirs, files in os.walk(tempDir, topdown=False):
-        for name in files:
-            os.remove(os.path.join(root, name))
-        for name in dirs:
-            os.rmdir(os.path.join(root, name))
-    os.rmdir(tempDir)
-
-# clean up template/items files (leave items.zip)
-if os.path.exists(os.path.join(TEMPLATE_DIR, "items")):
-    for root, dirs, files in os.walk(os.path.join(TEMPLATE_DIR, "items"), topdown=False):
-        for name in files:
-            if name != "items.zip":
-                os.remove(os.path.join(root, name))
-        for name in dirs:
-            os.rmdir(os.path.join(root, name))
