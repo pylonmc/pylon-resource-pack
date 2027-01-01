@@ -248,7 +248,7 @@ def create_block_model_variant(name, variant, displayType):
             return modelPath # already exists
 
         display = model.get("display", {})
-        fixed_display = display.get(displayType, {}) if displayType in display else {}
+        fixed_display = display.get(displayType, {})
         fixed_rotation = fixed_display.get("rotation", [0, 0, 0])
 
         if "x" in variant:
